@@ -17,6 +17,8 @@ Buka **http://localhost:3000** → otomatis diarahkan ke `/admin` (Dashboard).
 
 Untuk build produksi: `npm run build && npm start`.
 
+> 📌 **Catatan**: repo ini sengaja tanpa `.gitignore`. Kalau kamu ingin meng-commit perubahan, buat dulu `.gitignore` berisi `node_modules/` dan `/.next/` agar folder tersebut tidak ikut ter-push.
+
 ## Halaman
 
 | Rute | Isi |

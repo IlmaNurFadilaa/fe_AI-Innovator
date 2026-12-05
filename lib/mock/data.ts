@@ -18,7 +18,7 @@ export const ORDERS: Order[] = [
     ],
     subtotal: 3_120_000,
     deadline: "2026-04-25",
-    estimate: "2026-04-22",
+    estimate: null, // estimasi dihitung saat ACC (FR-07)
   },
   {
     id: "ORD-0011",
@@ -32,7 +32,7 @@ export const ORDERS: Order[] = [
     ],
     subtotal: 6_600_000,
     deadline: "2026-05-02",
-    estimate: "2026-04-29",
+    estimate: null, // estimasi dihitung saat ACC (FR-07)
   },
   {
     id: "ORD-0010",
@@ -91,7 +91,7 @@ export const ORDERS: Order[] = [
     ],
     subtotal: 1_050_000,
     deadline: "2026-04-28",
-    estimate: "2026-04-25",
+    estimate: null, // estimasi dihitung saat ACC (FR-07)
   },
 ];
 
@@ -216,12 +216,4 @@ export const RECENT_ORDERS: RecentOrder[] = [...ORDERS]
     total: o.subtotal,
   }));
 
-/**
- * Label waktu demo untuk feed Pesanan Masuk (key = order id).
- * Pesanan Masuk menampilkan order berstatus `new`/`pending` (belum di-ACC/REJECT).
- */
-export const INCOMING_LABELS: Record<string, string> = {
-  "ORD-0012": "8 menit yang lalu",
-  "ORD-0011": "1 jam yang lalu",
-  "ORD-0007": "3 jam yang lalu",
-};
+

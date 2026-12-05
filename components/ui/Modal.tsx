@@ -1,6 +1,10 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
+
+/* Tumpukan modal aktif — Escape hanya menutup modal paling atas (modal bisa bertumpuk) */
+const modalStack: object[] = [];
 
 export default function Modal({
   open,
@@ -18,6 +22,21 @@ export default function Modal({
   footer?: React.ReactNode;
   width?: string;
 }) {
+  const self = useRef({});
+  useEffect(() => {
+    if (!open) return;
+    modalStack.push(self.current);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && modalStack[modalStack.length - 1] === self.current) onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      const i = modalStack.indexOf(self.current);
+      if (i >= 0) modalStack.splice(i, 1);
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (

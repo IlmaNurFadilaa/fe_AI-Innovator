@@ -87,9 +87,18 @@ export default function ProdukPage() {
     reader.readAsDataURL(file);
   };
 
+  /** ID baru = suffix numerik tertinggi + 1 (aman dari duplikat setelah hapus produk) */
+  const nextId = () => {
+    const max = products.reduce((m, p) => {
+      const n = Number(p.id.replace(/^PRD-/, ""));
+      return Number.isFinite(n) && n > m ? n : m;
+    }, 0);
+    return `PRD-${String(max + 1).padStart(3, "0")}`;
+  };
+
   const save = () => {
     const data: Product = {
-      id: editing?.id ?? `PRD-${String(products.length + 1).padStart(3, "0")}`,
+      id: editing?.id ?? nextId(),
       name: form.name.trim() || "Produk Baru",
       category: form.category,
       description: form.description.trim(),
@@ -283,6 +292,11 @@ export default function ProdukPage() {
             </div>
           </div>
         ))}
+        {filtered.length === 0 && (
+          <p className="col-span-full rounded-2xl border border-dashed border-line-strong bg-surface p-10 text-center text-xs text-ink-muted">
+            Tidak ada produk yang cocok dengan filter.
+          </p>
+        )}
       </div>
 
       {/* Modal tambah/edit produk */}
